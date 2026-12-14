@@ -66,5 +66,6 @@ part3/
 - Thấy cần thêm gì thì viết vào hoặc nhắn zalo ae trao đổi ok
 
 **Trả lời câu hỏi phần 2**
+
 Liên kết đang mang nhiều lưu lượng nhất có phải là liên kết gây tổn thất băng thông lớn nhất khi bị đứt
 hay không? Giải thích dựa trên kết quả mô phỏng.
