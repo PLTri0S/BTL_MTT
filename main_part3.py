@@ -9,7 +9,7 @@ from visualizer import export_part3_results
 def main():
     gml_file = "AttMpls.gml"
     csv_file = "AttDemands.csv"
-    output_folder = "output_part3"
+    output_folder = "part3"
 
     # 1. Tái tạo đúng trạng thái mạng và lộ trình các demand đã chấp nhận ở Phần 1
     G_base = load_network(gml_file)
@@ -20,7 +20,7 @@ def main():
     df_before = run_all_failure_scenarios(G_base, accepted_demands)
 
     print("=" * 78)
-    print("BẮT ĐẦU TÌM 5 LIÊN KẾT NÂNG CẤP (+50 Mbps/LIÊN KẾT) - THUẬT TOÁN GREEDY MIN-MAX")
+    print("PART 3: FIND 5 LINK TO UPGRADE (+50 Mbps/LINK) - GREEDY MIN-MAX ALGORITHM")
     print("=" * 78)
 
     # 3. Tìm 5 liên kết cần nâng cấp
@@ -39,24 +39,24 @@ def main():
     total_loss_after = df_after["Unrecovered BW (Mbps)"].sum()
 
     print("\n" + "=" * 78)
-    print("DANH SÁCH 5 LIÊN KẾT ĐƯỢC CHỌN NÂNG CẤP")
+    print("LIST OF 5 UPGRADED LINK")
     print("=" * 78)
     df_selected = pd.DataFrame(selection_history)
-    print(df_selected[["Thứ tự chọn", "Link IDs", "City Pair",
-                       "Dung lượng cũ (Mbps)", "Dung lượng mới (Mbps)"]].to_string(index=False))
+    print(df_selected[["Selection step", "Link IDs", "City Pair",
+                       "Old BW (Mbps)", "New BW (Mbps)"]].to_string(index=False))
 
     print("\n" + "=" * 78)
-    print("SO SÁNH MỨC TỔN THẤT BĂNG THÔNG TRƯỚC VÀ SAU KHI NÂNG CẤP")
+    print("BW comparision before and after upgrade")
     print("=" * 78)
-    print(f"- Kịch bản tệ nhất TRƯỚC nâng cấp : Đứt {worst_before['Link IDs']} ({worst_before['City Pair']}) "
-          f"-> Mất {worst_before['Unrecovered BW (Mbps)']} Mbps")
-    print(f"- Kịch bản tệ nhất SAU nâng cấp   : Đứt {worst_after['Link IDs']} ({worst_after['City Pair']}) "
-          f"-> Mất {worst_after['Unrecovered BW (Mbps)']} Mbps")
-    print(f"- Mức giảm tổn thất lớn nhất      : "
+    print(f"- Worst link with largest BW loss BEFORE upgrade: Link down [{worst_before['Link IDs']} ({worst_before['City Pair']}] "
+          f"-> Lost {worst_before['Unrecovered BW (Mbps)']} Mbps")
+    print(f"- Worst link with largest BW loss AFTER upgrade : Link donw [{worst_after['Link IDs']} ({worst_after['City Pair']}] "
+          f"-> Lost {worst_after['Unrecovered BW (Mbps)']} Mbps")
+    print(f"- BW loss reduced by        : "
           f"{worst_before['Unrecovered BW (Mbps)'] - worst_after['Unrecovered BW (Mbps)']:.2f} Mbps "
-          f"(giảm {(1 - worst_after['Unrecovered BW (Mbps)']/worst_before['Unrecovered BW (Mbps)'])*100:.2f}%)")
-    print(f"- Tổng tổn thất cả 56 kịch bản    : {total_loss_before:.2f} Mbps -> {total_loss_after:.2f} Mbps "
-          f"(giảm {total_loss_before - total_loss_after:.2f} Mbps)")
+          f"(decrease {(1 - worst_after['Unrecovered BW (Mbps)']/worst_before['Unrecovered BW (Mbps)'])*100:.2f}%)")
+    print(f"- Total loss in 56 scenarios: {total_loss_before:.2f} Mbps -> {total_loss_after:.2f} Mbps "
+          f"(decrease {total_loss_before - total_loss_after:.2f} Mbps)")
     print("=" * 78)
 
     # 6. Xuất file Excel và biểu đồ so sánh

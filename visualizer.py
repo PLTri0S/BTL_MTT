@@ -4,7 +4,6 @@ import networkx as nx
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 import matplotlib.colors as mcolors
-import numpy as np
 
 def export_accepted_table(accepted_demands, output_dir):
     """Lưu bảng danh sách các demand được chấp nhận ra file CSV và Excel."""
@@ -16,7 +15,7 @@ def export_accepted_table(accepted_demands, output_dir):
 
     df_out.to_csv(csv_file, index=False, encoding="utf-8-sig")
     df_out.to_excel(excel_file, index=False)
-    print(f"[OK] Đã xuất bảng kết quả ra:\n  - {csv_file}\n  - {excel_file}")
+    print(f"[OK] Export part 1 result to:\n  - {csv_file}\n  - {excel_file}")
 
 
 def plot_network_utilization(G, output_dir):
@@ -91,7 +90,7 @@ def plot_network_utilization(G, output_dir):
     img_path = os.path.join(output_dir, "part1_network_utilization.png")
     plt.savefig(img_path, dpi=300)
     plt.close(fig)
-    print(f"[OK] Đã lưu bản đồ mạng tại: {img_path}")
+    print(f"[OK] Saved network map in: {img_path}")
 
 def export_part2_results(df_scenarios, output_dir):
     """Lưu bảng thống kê 56 kịch bản sự cố và Top 5 liên kết tổn thất lớn nhất."""
@@ -113,7 +112,7 @@ def export_part2_results(df_scenarios, output_dir):
         df_scenarios.to_excel(writer, sheet_name="All_56_Scenarios", index=False)
         df_ranked.head(5).to_excel(writer, sheet_name="Top_5_Critical_Links", index=False)
 
-    print(f"[OK] Đã xuất kết quả Phần 2 ra:\n  - {csv_file}\n  - {excel_file}")
+    print(f"[OK] Export part 2 result to:\n  - {csv_file}\n  - {excel_file}")
 
 import numpy as np  # Thêm dòng này lên đầu file visualizer.py
 
@@ -122,19 +121,6 @@ def export_part3_results(df_before, df_after, selection_history, output_dir):
     """Xuất bảng so sánh trước/sau nâng cấp ra Excel và vẽ biểu đồ cột đối chiếu."""
     os.makedirs(output_dir, exist_ok=True)
 
-# ###TEST
-#     df_ranked = df_after.sort_values(
-#         by=["Unrecovered BW (Mbps)", "Affected Demands"],
-#         ascending=[False, False]
-#     )
-
-#     excel_file = os.path.join(output_dir, "part3_upgrade_analysis.xlsx")
-#     with pd.ExcelWriter(excel_file, engine="openpyxl") as writer:
-#         df_after.to_excel(writer, sheet_name="All_56_Scenarios", index=False)
-#         df_ranked.to_excel(writer, sheet_name="Top_5_Critical_Links", index=False)
-
-
-# ###TEST
     # Ghép kết quả trước và sau nâng cấp của từng liên kết để dễ đối chiếu
     df_comp = pd.merge(
         df_before[["Link IDs", "City Pair", "Affected Demands", "Recovered Demands", "Unrecovered BW (Mbps)"]],
@@ -155,30 +141,30 @@ def export_part3_results(df_before, df_after, selection_history, output_dir):
         df_selected.to_excel(writer, sheet_name="5_Upgraded_Links", index=False)
         df_comp_sorted.to_excel(writer, sheet_name="Compare_All_56", index=False)
 
-    print(f"[OK] Đã xuất báo cáo Phần 3 ra: {excel_file}")
+    print(f"[OK] Export file to: {excel_file}")
 
-    # 2. Vẽ biểu đồ cột so sánh Top 10 kịch bản nghiêm trọng nhất trước và sau nâng cấp
-    top10 = df_comp_sorted.head(10)
-    fig, ax = plt.subplots(figsize=(12, 6))
+    # 2. Vẽ biểu đồ cột so sánh (không dùng)
+    # top10 = df_comp_sorted.head(10)
+    # fig, ax = plt.subplots(figsize=(12, 6))
 
-    x = np.arange(len(top10))
-    width = 0.38
+    # x = np.arange(len(top10))
+    # width = 0.38
 
-    ax.bar(x - width / 2, top10["Unrecovered BW (Mbps) (Trước)"], width,
-           label="Trước nâng cấp (Max = 99 Mbps)", color="#d62728")
-    ax.bar(x + width / 2, top10["Unrecovered BW (Mbps) (Sau)"], width,
-           label="Sau nâng cấp 5 liên kết (Max = 75 Mbps)", color="#2ca02c")
+    # ax.bar(x - width / 2, top10["Unrecovered BW (Mbps) (Trước)"], width,
+    #        label="Trước nâng cấp (Max = 99 Mbps)", color="#d62728")
+    # ax.bar(x + width / 2, top10["Unrecovered BW (Mbps) (Sau)"], width,
+    #        label="Sau nâng cấp 5 liên kết (Max = 75 Mbps)", color="#2ca02c")
 
-    ax.set_xticks(x)
-    ax.set_xticklabels(top10["City Pair"], rotation=28, ha="right", fontsize=9)
-    ax.set_ylabel("Băng thông không thể phục hồi (Mbps)", fontsize=11)
-    ax.set_title("So sánh tổn thất băng thông trước và sau nâng cấp (Top 10 sự cố lớn nhất)",
-                 fontsize=12, fontweight="bold")
-    ax.legend(fontsize=10)
-    ax.grid(axis="y", linestyle="--", alpha=0.4)
+    # ax.set_xticks(x)
+    # ax.set_xticklabels(top10["City Pair"], rotation=28, ha="right", fontsize=9)
+    # ax.set_ylabel("Băng thông không thể phục hồi (Mbps)", fontsize=11)
+    # ax.set_title("So sánh tổn thất băng thông trước và sau nâng cấp (Top 10 sự cố lớn nhất)",
+    #              fontsize=12, fontweight="bold")
+    # ax.legend(fontsize=10)
+    # ax.grid(axis="y", linestyle="--", alpha=0.4)
 
-    plt.tight_layout()
-    img_path = os.path.join(output_dir, "part3_before_after_chart.png")
-    plt.savefig(img_path, dpi=300)
-    plt.close(fig)
-    print(f"[OK] Đã lưu biểu đồ so sánh tại: {img_path}")
+    # plt.tight_layout()
+    # img_path = os.path.join(output_dir, "part3_before_after_chart.png")
+    # plt.savefig(img_path, dpi=300)
+    # plt.close(fig)
+    # print(f"[OK] Đã lưu biểu đồ so sánh tại: {img_path}")

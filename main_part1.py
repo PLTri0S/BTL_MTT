@@ -6,7 +6,7 @@ from visualizer import export_accepted_table, plot_network_utilization
 def main():
     gml_file = "AttMpls.gml"
     csv_file = "AttDemands.csv"
-    output_folder = "output_part1"
+    output_folder = "part1"
 
     # 1. Nạp dữ liệu mạng và danh sách 200 yêu cầu truyền thông
     G = load_network(gml_file)
@@ -21,16 +21,16 @@ def main():
     total_requested_bw = df_demands["bw"].sum()
 
     print("=" * 60)
-    print("KẾT QUẢ PHẦN 1: ĐỊNH TUYẾN TRONG ĐIỀU KIỆN BÌNH THƯỜNG")
+    print("PART 1: ROUTING IN NORMAL CONDITION")
     print("=" * 60)
-    print(f"- Tổng số demand xử lý     : {len(df_demands)}")
-    print(f"- Số demand được chấp nhận : {num_accepted}")
-    print(f"- Số demand bị từ chối     : {len(rejected_demands)}")
-    print(f"- Tổng băng thông đáp ứng  : {total_accepted_bw:.2f} / {total_requested_bw:.2f} Mbps")
+    print(f"- Number of processed demands: {len(df_demands)}")
+    print(f"- Accpepted demands          : {num_accepted}")
+    print(f"- Rejected demads            : {len(rejected_demands)}")
+    print(f"- Total BW used              : {total_accepted_bw:.2f} / {total_requested_bw:.2f} Mbps")
     print("=" * 60)
 
     # In thử 5 demand đầu tiên ra màn hình để kiểm tra nhanh
-    print("\nVí dụ 5 demand đầu tiên được chấp nhận:")
+    print("\nExample of first 5 accepted demands:")
     for item in accepted_demands[:5]:
         print(f"  ID {item['Demand ID']:3d} | {item['Bandwidth (Mbps)']:4.1f} Mbps | "
               f"{item['Total Distance (km)']:7.2f} km | {item['Path (City Labels)']}")

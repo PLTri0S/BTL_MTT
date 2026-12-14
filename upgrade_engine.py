@@ -54,16 +54,16 @@ def select_best_5_links_greedy(G_base, accepted_demands, num_upgrades=5, bonus_b
         city_v = G_base.nodes[v_best]["label"]
 
         info = {
-            "Thứ tự chọn": step,
+            "Selection step": step,
             "Link IDs": f"({u_best}, {v_best})",
             "City Pair": f"{u_best}({city_u}) - {v_best}({city_v})",
-            "Dung lượng cũ (Mbps)": old_cap,
-            "Dung lượng mới (Mbps)": old_cap + bonus_bw,
+            "Old BW (Mbps)": old_cap,
+            "New BW (Mbps)": old_cap + bonus_bw,
             "Tổn thất lớn nhất sau bước này (Mbps)": best_score[0],
             "Tổng tổn thất 56 kịch bản (Mbps)": best_score[2]
         }
         selection_history.append(info)
-        print(f"[Bước {step}/{num_upgrades}] Chốt nâng cấp {info['Link IDs']} ({info['City Pair']}) "
-              f"-> Tổn thất tệ nhất giảm còn: {best_score[0]} Mbps")
+        print(f"[Step {step}/{num_upgrades}] Upgrade {info['Link IDs']} ({info['City Pair']}) "
+              f"-> Total loss reduce to: {best_score[0]} Mbps")
 
     return G_upgraded, selection_history

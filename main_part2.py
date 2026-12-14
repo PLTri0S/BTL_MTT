@@ -7,7 +7,7 @@ from visualizer import export_part2_results
 def main():
     gml_file = "AttMpls.gml"
     csv_file = "AttDemands.csv"
-    output_folder = "output_part2"
+    output_folder = "part2"
 
     # 1. Tái tạo trạng thái mạng sau Phần 1
     G = load_network(gml_file)
@@ -24,7 +24,7 @@ def main():
     ).head(5)
 
     print("=" * 75)
-    print("TOP 5 LIÊN KẾT GÂY TỔN THẤT BĂNG THÔNG LỚN NHẤT KHI BỊ ĐỨT (PHẦN 2)")
+    print("PART 2: TOP 5 CRITICAL LINK")
     print("=" * 75)
     cols_to_show = [
         "Link IDs", "City Pair", "Initial Traffic (Mbps)",
@@ -37,14 +37,12 @@ def main():
         by="Initial Traffic (Mbps)", ascending=False
     ).iloc[0]
 
-    print("\n" + "=" * 75)
-    print("ĐỐI CHIẾU LIÊN KẾT MANG NHIỀU LƯU LƯỢNG NHẤT Ở PHẦN 1")
     print("=" * 75)
-    print(f"- Liên kết mang tải cao nhất : {max_traffic_row['Link IDs']} ({max_traffic_row['City Pair']})")
-    print(f"- Lưu lượng đang mang (P1)   : {max_traffic_row['Initial Traffic (Mbps)']} / {max_traffic_row['Link Capacity (Mbps)']} Mbps")
-    print(f"- Số demand bị ảnh hưởng     : {max_traffic_row['Affected Demands']}")
-    print(f"- Số demand phục hồi được    : {max_traffic_row['Recovered Demands']}")
-    print(f"- Băng thông KHÔNG phục hồi  : {max_traffic_row['Unrecovered BW (Mbps)']} Mbps")
+    print(f"- Link carry highest BW: {max_traffic_row['Link IDs']} ({max_traffic_row['City Pair']})")
+    print(f"- Current Capacity     : {max_traffic_row['Initial Traffic (Mbps)']} / {max_traffic_row['Link Capacity (Mbps)']} Mbps")
+    print(f"- Affected demands     : {max_traffic_row['Affected Demands']}")
+    print(f"- Recovered demands    : {max_traffic_row['Recovered Demands']}")
+    print(f"- Unrecovered demands  : {max_traffic_row['Unrecovered BW (Mbps)']} Mbps")
     print("=" * 75)
 
     # 5. Xuất toàn bộ bảng số liệu ra file
