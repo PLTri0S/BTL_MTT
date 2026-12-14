@@ -25,7 +25,7 @@
 ## 4. Kiến trúc dự án
 
 ```text
-BTL_MangThongTin/
+BTL_MTT/
 ├── AttMpls.gml            # Dữ liệu đồ hình mạng AT&T (25 nút, 56 liên kết)
 ├── AttDemands.csv         # Dữ liệu 200 yêu cầu truyền thông (demands)
 ├── network_utils.py       # Đọc GML/CSV, tính khoảng cách Haversine và dung lượng liên kết
