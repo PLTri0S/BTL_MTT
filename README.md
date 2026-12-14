@@ -43,13 +43,13 @@ BTL_MangThongTin/
 Có 3 phần ở 3 folder
 ```text
 part1/
-├── part1_accepted_demands.csv   # Bảng liệt kê 185 demand được chấp nhận kèm BW, tổng khoảng cách và lộ trình đi qua từng thành phố.
-├── part1_accepted_demands.xlsx  # Bảng liệt kê 185 demand được chấp nhận kèm BW, tổng khoảng cách và lộ trình đi qua từng thành phố.
+├── part1_accepted_demands.csv    # Bảng liệt kê 185 demand được chấp nhận kèm BW, tổng khoảng cách và lộ trình đi qua từng thành phố.
+├── part1_accepted_demands.xlsx   # Bảng liệt kê 185 demand được chấp nhận kèm BW, tổng khoảng cách và lộ trình đi qua từng thành phố.
 ├── part1_network_utilization.png # Bản đồ đồ hình mạng AT&T
 
 part2/    
-├── part2_all_56_scenarios.csv  # Bảng thống kê 56 kịch bản đứt đơn liên kết.
-├── part2_failure_analysis.xlsx # Có 2 sheet: All_56_Scenarios và Top_5_Critical_Links.
+├── part2_all_56_scenarios.csv    # Bảng thống kê 56 kịch bản đứt đơn liên kết.
+├── part2_failure_analysis.xlsx   # Có 2 sheet: All_56_Scenarios và Top_5_Critical_Links.
 
 part3/
 ├── part3_upgrade_comparison.xlsx # Có 2 sheet: 5_Upgraded_Links và Compare_All_56.
