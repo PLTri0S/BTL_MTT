@@ -39,31 +39,29 @@ BTL_MangThongTin/
 └── README.md              # Tài liệu hướng dẫn dự án
 ```
 
-## 5. Yêu cầu
-* **Phần 1: Định tuyến trong điều kiện bình thường (4 điểm)** *
-Lần lượt xét các demand theo thứ tự xuất hiện trong tệp dữ liệu. Với mỗi demand, chọn đường đi có tổng
-khoảng cách nhỏ nhất trong số các đường đi mà mọi liên kết đều còn đủ băng thông để đáp ứng yêu cầu.
-Nếu tìm được đường đi, chấp nhận demand và cập nhật băng thông còn lại trên từng liên kết thuộc đường đi
-đó. Nếu không, từ chối demand.
-Xác định số lượng demand được chấp nhận và tổng băng thông được đáp ứng.
-Lập bảng liệt kê các demand được chấp nhận cùng đường đi tương ứng.
-Vẽ đồ hình mạng dựa trên kinh độ và vĩ độ của các nút. Dùng màu sắc để thể hiện tỷ lệ dung lượng đã
-sử dụng trên từng liên kết và kèm chú giải.
-2. Phục hồi lưu lượng khi xảy ra sự cố (4 điểm)
-Lần lượt mô phỏng sự cố đứt từng liên kết trong mạng. Mỗi kịch bản chỉ có một liên kết bị đứt và bắt đầu từ
-trạng thái mạng thu được ở Phần 1.
-Giải phóng tài nguyên trên toàn bộ đường đi cũ của tất cả các demand bị ảnh hưởng trước khi định tuyến lại.
-Sau đó, lần lượt định tuyến lại các demand này theo thứ tự tăng dần của Demand ID trên đồ hình còn lại, sử
-dụng phương pháp ở Phần 1. Giữ nguyên đường đi của các demand khác.
-Với mỗi sự cố, xác định số demand bị ảnh hưởng, số demand được phục hồi thành công và tổng băng
-thông không thể phục hồi.
-Xác định 5 liên kết mà khi bị đứt sẽ gây tổn thất băng thông lớn nhất.
+## 5. Yêu cầu báo cáo
+Có 3 phần ở 3 folder
+```text
+part1/
+├── part1_accepted_demands.csv   # Bảng liệt kê 185 demand được chấp nhận kèm BW, tổng khoảng cách và lộ trình đi qua từng thành phố.
+├── part1_accepted_demands.xlsx  # Bảng liệt kê 185 demand được chấp nhận kèm BW, tổng khoảng cách và lộ trình đi qua từng thành phố.
+├── part1_network_utilization.png # Bản đồ đồ hình mạng AT&T
+
+part2/    
+├── part2_all_56_scenarios.csv  # Bảng thống kê 56 kịch bản đứt đơn liên kết.
+├── part2_failure_analysis.xlsx # Có 2 sheet: All_56_Scenarios và Top_5_Critical_Links.
+
+part3/
+├── part3_upgrade_comparison.xlsx # Có 2 sheet: 5_Upgraded_Links và Compare_All_56.
+
+```
+- Kiến trúc dự án
+- Thư viện sử dụng
+- Thuật toán sử dụng và giải thích
+- Nhận xét và đánh giá kết quả từng phần
+- Nhận xét độ phức tạp (tính tối ưu của các thuật toán sử dụng) đại loại thế
+- Nói chung làm như yêu cầu từng phần trong BTL_Mang_Thong_Tin.pdf nữa
+- Thấy cần thêm gì thì viết vào hoặc nhắn zalo ae trao đổi ok
+**Trả lời câu hỏi phần 2**
 Liên kết đang mang nhiều lưu lượng nhất có phải là liên kết gây tổn thất băng thông lớn nhất khi bị đứt
 hay không? Giải thích dựa trên kết quả mô phỏng.
-3. Cải thiện khả năng phục hồi của mạng (2 điểm)
-Nhà cung cấp dịch vụ có kinh phí nâng cấp 5 liên kết, mỗi liên kết được bổ sung 50 Mbps. Giữ nguyên tập
-demand được chấp nhận và các đường đi ban đầu ở Phần 1.
-Đề xuất phương pháp lựa chọn 5 liên kết cần nâng cấp nhằm giảm thiểu lượng băng thông không thể
-phục hồi trong kịch bản sự cố nghiêm trọng nhất. Không yêu cầu chứng minh tính tối ưu.
-Liệt kê 5 liên kết được chọn. Chạy lại các kịch bản ở Phần 2 sau khi nâng cấp và so sánh mức tổn thất
-băng thông lớn nhất trước và sau khi nâng cấp.
