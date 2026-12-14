@@ -32,11 +32,13 @@ BTL_MangThongTin/
 ├── routing_engine.py      # Lọc liên kết đủ băng thông và tìm đường ngắn nhất (Dijkstra)
 ├── restoration_engine.py  # Mô phỏng kịch bản đứt từng liên kết và tính phục hồi lưu lượng
 ├── upgrade_engine.py      # Chọn 5 liên kết cần nâng cấp (+50 Mbps/liên kết) theo Greedy Min-Max
-├── visualizer.py          # Xuất bảng thống kê CSV/Excel và vẽ các biểu đồ trực quan
-├── main_part1.py          # Tệp thực thi chính cho Phần 1 (Định tuyến bình thường)
-├── main_part2.py          # Tệp thực thi chính cho Phần 2 (Phục hồi khi sự cố)
-├── main_part3.py          # Tệp thực thi chính cho Phần 3 (Nâng cấp 5 liên kết)
-└── README.md              # Tài liệu hướng dẫn dự án
+├── visualizer.py          # Xuất bảng thống kê CSV/Excel và vẽ đồ hình mạng
+├── main_part1.py          # File chạy Phần 1 (Định tuyến bình thường)
+├── main_part2.py          # File chạy Phần 2 (Phục hồi khi sự cố)
+├── main_part3.py          # File chạy Phần 3 (Nâng cấp 5 liên kết)
+├── main.py                # File chạy cả 3 phần luôn
+├── BTL_Mang_Thong_Tin.pdf # File PDF thầy gửi
+└── README.md              # Đọc
 ```
 
 ## 5. Yêu cầu báo cáo
