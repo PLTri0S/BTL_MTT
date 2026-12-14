@@ -20,7 +20,7 @@ def main():
     df_before = run_all_failure_scenarios(G_base, accepted_demands)
 
     print("=" * 78)
-    print("PART 3: FIND 5 LINK TO UPGRADE (+50 Mbps/LINK) - GREEDY MIN-MAX ALGORITHM")
+    print("PART 3: FIND 5 LINK TO UPGRADE (+50 Mbps/LINK)")
     print("=" * 78)
 
     # 3. Tìm 5 liên kết cần nâng cấp

@@ -118,7 +118,7 @@ import numpy as np  # Thêm dòng này lên đầu file visualizer.py
 
 
 def export_part3_results(df_before, df_after, selection_history, output_dir):
-    """Xuất bảng so sánh trước/sau nâng cấp ra Excel và vẽ biểu đồ cột đối chiếu."""
+    """Xuất bảng so sánh trước/sau nâng cấp ra Excel."""
     os.makedirs(output_dir, exist_ok=True)
 
     # Ghép kết quả trước và sau nâng cấp của từng liên kết để dễ đối chiếu
@@ -126,14 +126,14 @@ def export_part3_results(df_before, df_after, selection_history, output_dir):
         df_before[["Link IDs", "City Pair", "Affected Demands", "Recovered Demands", "Unrecovered BW (Mbps)"]],
         df_after[["Link IDs", "Recovered Demands", "Unrecovered BW (Mbps)"]],
         on="Link IDs",
-        suffixes=(" (Trước)", " (Sau)")
+        suffixes=(" (Before)", " (After)")
     )
-    df_comp["Mức giảm tổn thất (Mbps)"] = (
-        df_comp["Unrecovered BW (Mbps) (Trước)"] - df_comp["Unrecovered BW (Mbps) (Sau)"]
+    df_comp["BW loss reduced by (Mbps)"] = (
+        df_comp["Unrecovered BW (Mbps) (Before)"] - df_comp["Unrecovered BW (Mbps) (After)"]
     )
 
     df_selected = pd.DataFrame(selection_history)
-    df_comp_sorted = df_comp.sort_values(by="Unrecovered BW (Mbps) (Trước)", ascending=False)
+    df_comp_sorted = df_comp.sort_values(by="Unrecovered BW (Mbps) (Before)", ascending=False)
 
     # 1. Lưu file Excel gồm 3 sheet
     excel_file = os.path.join(output_dir, "part3_upgrade_comparison.xlsx")

@@ -59,8 +59,8 @@ def select_best_5_links_greedy(G_base, accepted_demands, num_upgrades=5, bonus_b
             "City Pair": f"{u_best}({city_u}) - {v_best}({city_v})",
             "Old BW (Mbps)": old_cap,
             "New BW (Mbps)": old_cap + bonus_bw,
-            "Tổn thất lớn nhất sau bước này (Mbps)": best_score[0],
-            "Tổng tổn thất 56 kịch bản (Mbps)": best_score[2]
+            "Worst Link with largest BW loss after this step (Mbps)": best_score[0],
+            "Total BW lost 56 scenarios (Mbps)": best_score[2]
         }
         selection_history.append(info)
         print(f"[Step {step}/{num_upgrades}] Upgrade {info['Link IDs']} ({info['City Pair']}) "
