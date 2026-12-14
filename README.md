@@ -37,3 +37,15 @@ BTL_MangThongTin/
 ├── main_part2.py          # Tệp thực thi chính cho Phần 2 (Phục hồi khi sự cố)
 ├── main_part3.py          # Tệp thực thi chính cho Phần 3 (Nâng cấp 5 liên kết)
 └── README.md              # Tài liệu hướng dẫn dự án
+
+## 5. Yêu cầu
+* **Phần 1** *
+1. Định tuyến trong điều kiện bình thường (4 điểm)
+Lần lượt xét các demand theo thứ tự xuất hiện trong tệp dữ liệu. Với mỗi demand, chọn đường đi có tổng
+khoảng cách nhỏ nhất trong số các đường đi mà mọi liên kết đều còn đủ băng thông để đáp ứng yêu cầu.
+Nếu tìm được đường đi, chấp nhận demand và cập nhật băng thông còn lại trên từng liên kết thuộc đường đi
+đó. Nếu không, từ chối demand.
+Xác định số lượng demand được chấp nhận và tổng băng thông được đáp ứng.
+Lập bảng liệt kê các demand được chấp nhận cùng đường đi tương ứng.
+Vẽ đồ hình mạng dựa trên kinh độ và vĩ độ của các nút. Dùng màu sắc để thể hiện tỷ lệ dung lượng đã
+sử dụng trên từng liên kết và kèm chú giải.
