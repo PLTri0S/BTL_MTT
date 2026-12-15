@@ -142,28 +142,6 @@ def export_part3_results(df_before, df_after, selection_history, output_dir):
         df_comp_sorted.to_excel(writer, sheet_name="Compare_All_56", index=False)
 
     print(f"[OK] Export file to: {excel_file}")
-
-    # 2. Vẽ biểu đồ cột so sánh (không dùng)
-    # top10 = df_comp_sorted.head(10)
-    # fig, ax = plt.subplots(figsize=(12, 6))
-
-    # x = np.arange(len(top10))
-    # width = 0.38
-
-    # ax.bar(x - width / 2, top10["Unrecovered BW (Mbps) (Trước)"], width,
-    #        label="Trước nâng cấp (Max = 99 Mbps)", color="#d62728")
-    # ax.bar(x + width / 2, top10["Unrecovered BW (Mbps) (Sau)"], width,
-    #        label="Sau nâng cấp 5 liên kết (Max = 75 Mbps)", color="#2ca02c")
-
-    # ax.set_xticks(x)
-    # ax.set_xticklabels(top10["City Pair"], rotation=28, ha="right", fontsize=9)
-    # ax.set_ylabel("Băng thông không thể phục hồi (Mbps)", fontsize=11)
-    # ax.set_title("So sánh tổn thất băng thông trước và sau nâng cấp (Top 10 sự cố lớn nhất)",
-    #              fontsize=12, fontweight="bold")
-    # ax.legend(fontsize=10)
-    # ax.grid(axis="y", linestyle="--", alpha=0.4)
-
-    # plt.tight_layout()
     # img_path = os.path.join(output_dir, "part3_before_after_chart.png")
     # plt.savefig(img_path, dpi=300)
     # plt.close(fig)
