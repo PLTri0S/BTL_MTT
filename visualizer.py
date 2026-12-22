@@ -77,12 +77,12 @@ def plot_network_utilization(G, output_dir):
     sm = cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
     cbar = plt.colorbar(sm, ax=ax, shrink=0.82)
-    cbar.set_label("Tỷ lệ dung lượng đã sử dụng (%)", fontsize=11, fontweight="bold")
+    ax.set_title("Đồ hình mạng AT&T Bắc Mỹ", fontsize=14, fontweight="bold")
 
     # 5. Trang trí tiêu đề, nhãn trục và hiển thị số tọa độ trên trục
-    ax.set_title("Đồ hình mạng AT&T Bắc Mỹ - Mức độ sử dụng băng thông (Phần 1)", fontsize=14, fontweight="bold")
-    ax.set_xlabel("Kinh độ (Longitude)", fontsize=11)
-    ax.set_ylabel("Vĩ độ (Latitude)", fontsize=11)
+    ax.set_title("Đồ hình mạng AT&T Bắc Mỹ", fontsize=14, fontweight="bold")
+    ax.set_xlabel("Kinh độ", fontsize=11)
+    ax.set_ylabel("Vĩ độ", fontsize=11)
     ax.tick_params(left=True, bottom=True, labelleft=True, labelbottom=True)
     ax.grid(True, linestyle="--", alpha=0.4)
 
