@@ -41,12 +41,11 @@ def export_accepted_table(accepted_demands, G, output_dir):
 
 
 def plot_network_utilization(G, output_dir):
-    """Vẽ đồ hình mạng theo kinh độ - vĩ độ với độ chia chi tiết và tô màu tỷ lệ sử dụng băng thông."""
+    """Vẽ đồ hình mạng theo kinh độ - vĩ độ và tô màu tỷ lệ sử dụng băng thông."""
     os.makedirs(output_dir, exist_ok=True)
-    # Tăng kích thước ảnh để các node và tuyến thoáng hơn
-    fig, ax = plt.subplots(figsize=(18, 10))
+    fig, ax = plt.subplots(figsize=(14, 8))
 
-    # Tạo từ điển tọa độ {node_id: (Longitude, Latitude)}
+    # Tạo từ điển tọa độ {node_id: (Longitude, Latitude)} -> Kinh độ là trục X, Vĩ độ là trục Y
     pos = {
         node_id: (data["Longitude"], data["Latitude"])
         for node_id, data in G.nodes(data=True)
@@ -59,10 +58,11 @@ def plot_network_utilization(G, output_dir):
         for u, v in edges
     ]
 
+    # Chọn dải màu: Xanh lá (0% - thoáng) -> Vàng (50%) -> Đỏ đậm (100% - đầy)
     cmap = plt.get_cmap("RdYlGn_r")
     norm = mcolors.Normalize(vmin=0, vmax=100)
 
-    # 1. Vẽ các liên kết (cạnh)
+    # 1. Vẽ các liên kết (cạnh) với màu tương ứng tỷ lệ sử dụng
     nx.draw_networkx_edges(
         G, pos,
         edgelist=edges,
@@ -70,62 +70,43 @@ def plot_network_utilization(G, output_dir):
         edge_cmap=cmap,
         edge_vmin=0,
         edge_vmax=100,
-        width=3.2,
-        alpha=0.92,
+        width=2.8,
         ax=ax
     )
 
-    # 2. Vẽ các nút mạng (node to hơn, viền trắng rõ ràng)
+    # 2. Vẽ các nút mạng (thành phố)
     nx.draw_networkx_nodes(
         G, pos,
-        node_size=500,
+        node_size=360,
         node_color="#1f77b4",
         edgecolors="white",
-        linewidths=1.8,
+        linewidths=1.5,
         ax=ax
     )
 
-    # 3. Gắn nhãn ID + Tên viết tắt có nền trắng mờ để không bị đường cắt chữ
+    # 3. Gắn nhãn ID + Tên viết tắt hơi lệch lên trên nút một chút để không đè vào chấm tròn
     labels = {node_id: f"{node_id}:{data['label']}" for node_id, data in G.nodes(data=True)}
-    label_pos = {node_id: (lon, lat + 0.55) for node_id, (lon, lat) in pos.items()}
+    label_pos = {node_id: (lon, lat + 0.45) for node_id, (lon, lat) in pos.items()}
     nx.draw_networkx_labels(
         G, label_pos,
         labels=labels,
-        font_size=8.5,
+        font_size=8,
         font_weight="bold",
-        bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.78),
         ax=ax
     )
 
-    # 4. Thanh chú giải màu (Colorbar)
+    # 4. Tạo thanh chú giải màu (Colorbar) bên phải biểu đồ
     sm = cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
-    cbar = plt.colorbar(sm, ax=ax, shrink=0.82, pad=0.02)
+    cbar = plt.colorbar(sm, ax=ax, shrink=0.82)
     cbar.set_label("Tỷ lệ dung lượng đã sử dụng (%)", fontsize=11, fontweight="bold")
 
-    # 5. Tăng độ chia trục (vạch chính + vạch phụ) và vẽ lưới hai cấp
-    ax.xaxis.set_major_locator(mticker.MultipleLocator(2.5))  # Vạch chính mỗi 2.5° kinh độ
-    ax.xaxis.set_minor_locator(mticker.MultipleLocator(0.5))  # Vạch phụ mỗi 0.5° kinh độ
-    ax.yaxis.set_major_locator(mticker.MultipleLocator(2.0))  # Vạch chính mỗi 2.0° vĩ độ
-    ax.yaxis.set_minor_locator(mticker.MultipleLocator(0.5))  # Vạch phụ mỗi 0.5° vĩ độ
-
-    ax.set_title("Đồ hình mạng AT&T Bắc Mỹ", fontsize=15, fontweight="bold", pad=12)
-    ax.set_xlabel("Kinh độ (°)", fontsize=11)
-    ax.set_ylabel("Vĩ độ (°)", fontsize=11)
-
-    # Hiển thị cả vạch chính và vạch phụ
-    ax.tick_params(which="major", left=True, bottom=True, labelleft=True, labelbottom=True, length=6, width=1.1)
-    ax.tick_params(which="minor", left=True, bottom=True, length=3, width=0.8)
-
-    # Lưới chính (đậm hơn) và lưới phụ (mờ hơn)
-    ax.grid(which="major", linestyle="--", linewidth=0.8, alpha=0.55)
-    ax.grid(which="minor", linestyle=":", linewidth=0.5, alpha=0.35)
-
-    # Nới nhẹ biên để nhãn các node sát rìa (Seattle, Boston, Miami...) không bị cắt
-    lons = [x for x, _ in pos.values()]
-    lats = [y for _, y in pos.values()]
-    ax.set_xlim(min(lons) - 2.0, max(lons) + 2.0)
-    ax.set_ylim(min(lats) - 1.5, max(lats) + 2.0)
+    # 5. Trang trí tiêu đề, nhãn trục và hiển thị số tọa độ trên trục
+    ax.set_title("Đồ hình mạng AT&T Bắc Mỹ", fontsize=14, fontweight="bold")
+    ax.set_xlabel("Kinh độ", fontsize=11)
+    ax.set_ylabel("Vĩ độ", fontsize=11)
+    ax.tick_params(left=True, bottom=True, labelleft=True, labelbottom=True)
+    ax.grid(True, linestyle="--", alpha=0.4)
 
     plt.tight_layout()
     img_path = os.path.join(output_dir, "part1_network_utilization.png")
