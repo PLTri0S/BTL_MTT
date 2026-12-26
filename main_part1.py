@@ -37,7 +37,7 @@ def main():
 
     # 4. Xuất bảng đầy đủ ra file Excel/CSV và vẽ bản đồ mạng
     print()
-    export_accepted_table(accepted_demands, output_folder)
+    export_accepted_table(accepted_demands, G, output_folder)
     plot_network_utilization(G, output_folder)
 
 
