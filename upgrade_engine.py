@@ -2,7 +2,7 @@ import copy
 from restoration_engine import run_all_failure_scenarios
 
 
-def select_best_5_links_greedy(G_base, accepted_demands, num_upgrades=5, bonus_bw=50.0):
+def select_best_5_links_greedy(G_base, accepted_demands, num_upgrades, bonus_bw):
     """
     Chọn ra `num_upgrades` liên kết để cộng thêm `bonus_bw` (Mbps) mỗi liên kết
     nhằm giảm thiểu băng thông không thể phục hồi ở kịch bản tệ nhất (Min-Max).
